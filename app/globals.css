@@ -1,26 +1,225 @@
+/* =========================================================
+   KAL — GLOBAL BRAND STYLES
+   ---------------------------------------------------------
+   Brand Principles:
+   - Minimal
+   - Quiet luxury
+   - Female-focused
+   - Western-forward with subtle roots
+   ---------------------------------------------------------
+   RULES (DO NOT BREAK):
+   - Ivory is the main background (80–90%)
+   -charcoal is the primary text color
+   - Gold is accent only (≤ 5%)
+   - Playfair Display = LOGO + HEADLINES ONLY
+   - Inter = BODY + UI ONLY
+   ========================================================= */
+
+
+/* ========================
+   FONT IMPORTS
+   ========================
+   Playfair Display:
+   - Used for LOGO and HEADLINES
+   - Gives editorial / fashion authority
+
+   Inter:
+   - Used for BODY TEXT and UI
+   - Clean, invisible, modern
+*/
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
 @import "tailwindcss";
 
+
+/* ========================
+   BRAND TOKENS
+   ========================
+   Centralized variables so branding
+   stays consistent everywhere.
+*/
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* --- COLORS --- */
+  --color-ivory: #FFFFF0;        /* MAIN background color */
+  --color-charcoal: #36454F;     /* ALL text, icons, borders */
+  --color-gold: #C9A24D;          /* Accent only (never backgrounds) */
+
+  /* --- FONTS --- */
+  --font-serif: 'Playfair Display', serif; /* Logo & Headlines */
+  --font-sans: 'Inter', sans-serif;         /* Body & UI */
+
+  /* --- TYPOGRAPHY --- */
+  --logo-letter-spacing: 0.35em;      /* Wide spacing = luxury */
+  --headline-letter-spacing: 0.08em;  /* Subtle editorial spacing */
+}
+@theme {
+  /* --- COLORS --- */
+  --color-ivory: #FFFFF0;        /* MAIN background color */
+  --color-charcoal: #36454F;     /* ALL text, icons, borders */
+  --color-gold: #C9A24D;          /* Accent only (never backgrounds) */
+
+  /* --- FONTS --- */
+  --font-serif: 'Playfair Display', serif; /* Logo & Headlines */
+  --font-sans: 'Inter', sans-serif;         /* Body & UI */
+
+  /* --- TYPOGRAPHY --- */
+  --logo-letter-spacing: 0.35em;      /* Wide spacing = luxury */
+  --headline-letter-spacing: 0.08em;  /* Subtle editorial spacing */
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ========================
+   GLOBAL RESET
+   ========================
+   Clean foundation.
+*/
+/* *,
+*::before,
+*::after {
+  box-sizing: border-box;
+} */
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-ivory); /* ALWAYS ivory */
+  color: var(--color-charcoal);         /* NEVER black */
+  font-family: var(--font-sans);        /* Default = Inter */
+  /* line-height: 1.6; */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+
+/* ========================
+   LOGO STYLES
+   ========================
+   USE ONLY FOR:
+   - Header logo
+   - Footer logo
+   - Packaging
+   - Clothing tags
+
+   DO NOT use for headings or body text.
+*/
+/* .logo {
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  font-weight: 500;
+  letter-spacing: var(--logo-letter-spacing);
+  text-transform: uppercase;
+  color: var(--color-charcoal);
+} */
+
+
+/* ========================
+   HEADLINES (EDITORIAL)
+   ========================
+   USE FOR:
+   - Page titles
+   - Section headers
+   - Campaign text
+
+   DO NOT use gold here.
+*/
+/* h1, h2, h3 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: var(--headline-letter-spacing);
+  margin: 0 0 0.6em 0;
+  color: var(--color-charcoal);
+} */
+
+
+/* ========================
+   BODY TEXT & UI
+   ========================
+   USE FOR:
+   - Paragraphs
+   - Navigation
+   - Buttons
+   - Forms
+   - Product descriptions
+*/
+/* p,
+li,
+span,
+a,
+button,
+input,
+textarea {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--color-charcoal);
+} */
+
+
+/* ========================
+   LINKS
+   ========================
+   Subtle. No loud colors.
+*/
+/* a {
+  text-decoration: none;
+  color: var(--color-charcoal);
+} */
+
+/* a:hover {
+  color: var(--color-gold); Gold only on interaction 
+}
+ */
+
+
+/* ========================
+   GOLD ACCENT UTILITIES
+   ========================
+   USE SPARINGLY.
+   If gold is obvious, it's overused.
+*/
+
+/* Small accent text (rare) */
+/* .accent-gold {
+  color: var(--color-gold);
+} */
+
+/* Thin divider lines */
+/* .divider {
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-gold);
+} */
+
+
+/* ========================
+   BUTTONS
+   ========================
+   Minimal, fashion-forward.
+   No fills. No gradients.
+*/
+/* .button-primary {
+  background: transparent;
+  border: 1px solid var(--color-charcoal);
+  color: var(--color-charcoal);
+  padding: 0.8rem 1.8rem;
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+.button-primary:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+} */
+
+
+/* ========================
+   WHAT NOT TO ADD
+   ========================
+   - Extra brand colors
+   - Shadows everywhere
+   - Script fonts
+   - Ethnic patterns in UI
+   - Gold backgrounds
+   - Decorative icons near logo
+
+   KAL = quiet confidence.
+*/
