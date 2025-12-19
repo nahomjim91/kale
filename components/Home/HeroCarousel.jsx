@@ -34,14 +34,14 @@ const KALHeroCarousel = () => {
     },
   ];
 
-  // Auto-advance carousel every 5 seconds
-//   useEffect(() => {
-//     const timer = setInterval(() => {
-//       setCurrentIndex((prev) => (prev + 1) % products.length);
-//     }, 5000);
+  //   Auto-advance carousel every 5 seconds
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % products.length);
+    }, 5000);
 
-//     return () => clearInterval(timer);
-//   }, [products.length]);
+    return () => clearInterval(timer);
+  }, [products.length]);
 
   const getTextPosition = (layout) => {
     switch (layout) {
@@ -57,7 +57,7 @@ const KALHeroCarousel = () => {
   };
   //
   return (
-    <div className="absolute top-0   w-full min-h-screen  overflow-hidden">
+    <div className="relative   w-full min-h-screen  overflow-hidden">
       {/* Desktop Layout */}
       <div className="hidden md:flex items-center justify-center min-h-screen relative">
         {/* Left Side - Product Card (Animated) */}
@@ -156,10 +156,7 @@ const KALHeroCarousel = () => {
 
           {/* Shop Text */}
           <div className="px-14">
-            <button
-              className="text-xs tracking-[0.3em] uppercase  hover:text-gold transition-colors duration-200"
-              style={{ fontFamily: "var(--font-sans)" }}
-            >
+            <button className="text-xs tracking-[0.3em] uppercase  hover:text-gold transition-colors duration-200">
               SHOP
             </button>
           </div>
@@ -208,16 +205,10 @@ const KALHeroCarousel = () => {
                   />
                 </div>
                 <div className="text-center">
-                  <h3
-                    className="text-[11px] tracking-[0.15em] uppercase mb-2 "
-                    style={{ fontFamily: "var(--font-sans)" }}
-                  >
+                  <h3 className="text-[11px] tracking-[0.15em] uppercase mb-2 ">
                     {products[currentIndex].name}
                   </h3>
-                  <p
-                    className="text-base font-medium "
-                    style={{ fontFamily: "var(--font-sans)" }}
-                  >
+                  <p className="text-base font-medium ">
                     {products[currentIndex].price}
                   </p>
                 </div>
@@ -246,12 +237,7 @@ const KALHeroCarousel = () => {
           </div>
 
           {/* Shop Text */}
-          <button
-            className="text-xs tracking-[0.3em] uppercase "
-            style={{ fontFamily: "var(--font-sans)" }}
-          >
-            SHOP
-          </button>
+          <button className="text-xs tracking-[0.3em] uppercase ">SHOP</button>
         </div>
       </div>
     </div>
