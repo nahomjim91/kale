@@ -1,6 +1,7 @@
 
 import Navbar from "@/components/layout/NabBar";
 import "./globals.css";
+import Footer from "@/components/layout/Footer";
 
 export const metadata = {
   title: "Create Next App",
@@ -14,6 +15,7 @@ export default function RootLayout({ children }) {
         <Navbar />
 
         {children}
+        <Footer/>
       </body>
     </html>
   );
