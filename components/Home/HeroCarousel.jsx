@@ -22,7 +22,6 @@ const KALHeroCarousel = () => {
       thumbnail: "/images/products/2-thumbnail.png",
       layout: "top-left",
       hight: "w-[130px]",
-
     },
     {
       id: 3,
@@ -32,18 +31,17 @@ const KALHeroCarousel = () => {
       thumbnail: "/images/products/3-thumbnail.png",
       layout: "center",
       hight: "w-[120px]",
-
     },
   ];
 
   // Auto-advance carousel every 5 seconds
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % products.length);
-    }, 5000);
+//   useEffect(() => {
+//     const timer = setInterval(() => {
+//       setCurrentIndex((prev) => (prev + 1) % products.length);
+//     }, 5000);
 
-    return () => clearInterval(timer);
-  }, [products.length]);
+//     return () => clearInterval(timer);
+//   }, [products.length]);
 
   const getTextPosition = (layout) => {
     switch (layout) {
@@ -57,7 +55,7 @@ const KALHeroCarousel = () => {
         return "";
     }
   };
-// 
+  //
   return (
     <div className="absolute top-0   w-full min-h-screen  overflow-hidden">
       {/* Desktop Layout */}
@@ -138,18 +136,18 @@ const KALHeroCarousel = () => {
         </div>
 
         {/* Bottom - Indicators & Shop CTA (Static - No Animation) */}
-        <div className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-8">
+        <div className="absolute  bottom-12 left-1/2 -translate-x-1/2 flex   items-center gap-8 w-full">
           {/* Line Indicators */}
-          <div className="flex gap-4 items-center">
+          <div className="flex gap-4 w-[40vw] justify-center items-end pr-12">
             {products.map((_, index) => (
               <button
                 key={index}
-                onClick={() => setCurrentIndex(index)}
+                // onClick={() => setCurrentIndex(index)}
                 className="relative group"
               >
                 <div
-                  className={`h-px transition-all duration-400 ${
-                    index === currentIndex ? "w-16 " : "w-12  opacity-30"
+                  className={`w-0.5 transition-all duration-400 bg-charcoal ${
+                    index === currentIndex ? "h-8" : "h-4 opacity-30"
                   }`}
                 />
               </button>
@@ -157,12 +155,14 @@ const KALHeroCarousel = () => {
           </div>
 
           {/* Shop Text */}
-          <button
-            className="text-xs tracking-[0.3em] uppercase text-[#36454F] hover:text-[#C9A24D] transition-colors duration-200"
-            style={{ fontFamily: "var(--font-sans)" }}
-          >
-            SHOP
-          </button>
+          <div className="px-14">
+            <button
+              className="text-xs tracking-[0.3em] uppercase  hover:text-gold transition-colors duration-200"
+              style={{ fontFamily: "var(--font-sans)" }}
+            >
+              SHOP
+            </button>
+          </div>
         </div>
       </div>
 
@@ -182,15 +182,15 @@ const KALHeroCarousel = () => {
               <img
                 src={products[currentIndex].image}
                 alt={products[currentIndex].name}
-                className="w-full h-full object-cover object-center scale-110"
+                className="w-full h-full object-cover object-center scale-100"
               />
             </motion.div>
           </AnimatePresence>
         </div>
 
         {/* Product Card (Centered) */}
-        <div className="relative z-10 flex-1 flex items-start justify-center pt-12 px-6">
-          <div className="relative overflow-hidden w-full max-w-[320px]">
+        <div className="relative z-10 flex-1 flex items-start justify-center  px-6">
+          <div className="relative overflow-hidden w-full flex flex-col items-center justify-center">
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentIndex}
@@ -198,9 +198,9 @@ const KALHeroCarousel = () => {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: 0 }}
                 transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-                className="bg-white/50 backdrop-blur-md p-8"
+                className="h-[70vh] p-8 flex flex-col items-center justify-center"
               >
-                <div className="aspect-square mb-6 overflow-hidden bg-gray-100">
+                <div className="aspect-square mb-6 overflow-hidden h-full px-24">
                   <img
                     src={products[currentIndex].thumbnail}
                     alt={products[currentIndex].name}
@@ -209,13 +209,13 @@ const KALHeroCarousel = () => {
                 </div>
                 <div className="text-center">
                   <h3
-                    className="text-[11px] tracking-[0.15em] uppercase mb-2 text-[#36454F]"
+                    className="text-[11px] tracking-[0.15em] uppercase mb-2 "
                     style={{ fontFamily: "var(--font-sans)" }}
                   >
                     {products[currentIndex].name}
                   </h3>
                   <p
-                    className="text-base font-medium text-[#36454F]"
+                    className="text-base font-medium "
                     style={{ fontFamily: "var(--font-sans)" }}
                   >
                     {products[currentIndex].price}
@@ -229,7 +229,7 @@ const KALHeroCarousel = () => {
         {/* Bottom Section (Static - No Animation) */}
         <div className="relative z-10 flex flex-col items-center gap-6 pb-12">
           {/* Line Indicators */}
-          <div className="flex gap-3 items-center">
+          <div className="flex gap-3 items-end">
             {products.map((_, index) => (
               <button
                 key={index}
@@ -237,10 +237,8 @@ const KALHeroCarousel = () => {
                 className="relative"
               >
                 <div
-                  className={`h-px transition-all duration-400 ${
-                    index === currentIndex
-                      ? "w-12 bg-[#36454F]"
-                      : "w-8 bg-[#36454F] opacity-30"
+                  className={`w-0.5 transition-all duration-400 bg-charcoal ${
+                    index === currentIndex ? "h-8" : "h-4 opacity-30"
                   }`}
                 />
               </button>
@@ -249,7 +247,7 @@ const KALHeroCarousel = () => {
 
           {/* Shop Text */}
           <button
-            className="text-xs tracking-[0.3em] uppercase text-[#36454F]"
+            className="text-xs tracking-[0.3em] uppercase "
             style={{ fontFamily: "var(--font-sans)" }}
           >
             SHOP
