@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { ShoppingBag, X } from "lucide-react";
 import Link from "next/link";
 import { useCart } from "@/hooks/useCart";
@@ -34,23 +34,40 @@ const TextDesign = ({ link, text, isActive = false, onClick }) => {
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const { items } = useCart();
   const router = useRouter();
 
+  // Add scroll listener
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   const closeMenu = (url = "/") => {
-    setMenuOpen(false); // close the menu
-    router.push(url); // navigate to the given URL
+    setMenuOpen(false);
+    router.push(url);
   };
 
   return (
     <>
       {/* Navigation Bar */}
-      <nav className="fixed bg-transparent top-0 left-0 right-0 z-50 text-charcoal">
+      <nav
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+          isScrolled
+            ? "bg-ivory" // ← Ivory background when scrolled
+            : "bg-transparent" // ← Transparent at top
+        }`}
+      >
         <div className="flex items-center justify-between px-6 py-5 md:px-12 md:py-6">
           {/* Left: Menu Button */}
           {menuOpen ? (
             <button
-    onClick={() => setMenuOpen(false)}
+              onClick={() => setMenuOpen(false)}
               className="flex items-center gap-3 hover:text-gold transition-colors duration-200"
             >
               <X size={24} strokeWidth={1} />
@@ -95,7 +112,7 @@ const Navbar = () => {
             </span>
             <ShoppingBag size={24} strokeWidth={1} className="md:hidden" />
             <span className="text-sm tracking-[0.15em] font-normal">
-              { items.length }
+              {items.length}
             </span>
           </Link>
         </div>
