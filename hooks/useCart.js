@@ -32,6 +32,7 @@ export const useCart = create((set, get) => ({
     const stored = getStoredCart();
     set({ items: stored, isInitialized: true });
   },
+  
 
   // Add item to cart
   addToCart: (product, selectedSize = "M", selectedColor = null) => {
@@ -89,15 +90,5 @@ export const useCart = create((set, get) => ({
     set({ items: [] });
   },
 
-  // Computed values
-  get total() {
-    return get().items.reduce(
-      (sum, item) => sum + item.price * item.quantity,
-      0
-    );
-  },
 
-  get itemCount() {
-    return get().items.reduce((count, item) => count + item.quantity, 0);
-  },
 }));

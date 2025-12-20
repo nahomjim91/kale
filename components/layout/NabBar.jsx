@@ -3,10 +3,11 @@ import React, { useState } from "react";
 import { ShoppingBag, X } from "lucide-react";
 import Link from "next/link";
 import { useCart } from "@/hooks/useCart";
+import { useRouter } from "next/navigation";
 
-const TextDesign = ({ link, text, isActive = false }) => {
+const TextDesign = ({ link, text, isActive = false, onClick }) => {
   return (
-    <Link href={link} className="group  md:flex-1">
+    <div className="group md:flex-1" onClick={onClick}>
       <div
         className={`
         text-charcoal
@@ -27,26 +28,30 @@ const TextDesign = ({ link, text, isActive = false }) => {
       >
         {text}
       </div>
-    </Link>
+    </div>
   );
 };
 
 const Navbar = () => {
-  // const [cartCount] = useState(3);
   const [menuOpen, setMenuOpen] = useState(false);
-
   const { items } = useCart();
+  const router = useRouter();
+
+  const closeMenu = (url = "/") => {
+    setMenuOpen(false); // close the menu
+    router.push(url); // navigate to the given URL
+  };
 
   return (
     <>
       {/* Navigation Bar */}
-      <nav className="fixed bg-transparent  top-0 left-0 right-0 z-50 text-charcoal ">
+      <nav className="fixed bg-transparent top-0 left-0 right-0 z-50 text-charcoal">
         <div className="flex items-center justify-between px-6 py-5 md:px-12 md:py-6">
           {/* Left: Menu Button */}
           {menuOpen ? (
             <button
-              onClick={() => setMenuOpen(false)}
-              className="flex items-center gap-3   hover:text-gold transition-colors duration-200"
+    onClick={() => setMenuOpen(false)}
+              className="flex items-center gap-3 hover:text-gold transition-colors duration-200"
             >
               <X size={24} strokeWidth={1} />
               <span className="hidden md:block text-sm tracking-[0.25em] uppercase font-normal">
@@ -55,8 +60,8 @@ const Navbar = () => {
             </button>
           ) : (
             <button
-              onClick={() => setMenuOpen(!menuOpen)}
-              className="flex items-center gap-3  hover:text-gold transition-colors duration-200"
+              onClick={() => setMenuOpen(true)}
+              className="flex items-center gap-3 hover:text-gold transition-colors duration-200"
             >
               <div className="flex flex-col gap-1.5">
                 <span className="w-7 h-px bg-current"></span>
@@ -70,22 +75,27 @@ const Navbar = () => {
 
           {/* Center: Logo */}
           <div
+            // href="/"
+            onClick={() => closeMenu("/")}
             className={`${
               menuOpen ? "hidden" : ""
-            }  font-serif font-medium uppercase tracking-[0.08em] text-[clamp(2.5rem, 10vw, 3.5rem)] text-2xl `}
+            } font-serif font-medium uppercase tracking-[0.08em] text-[clamp(2.5rem, 10vw, 3.5rem)] text-2xl`}
           >
             KAL
           </div>
 
           {/* Right: Cart */}
-          <Link href="/cart" className="flex items-center gap-3  hover:text-gold transition-colors duration-200">
+          <Link
+            href="/cart"
+            className="flex items-center gap-3 hover:text-gold transition-colors duration-200"
+          >
             <div className="w-12 h-px bg-current hidden md:block"></div>
             <span className="hidden md:block text-sm tracking-[0.25em] uppercase font-normal">
               Cart
             </span>
             <ShoppingBag size={24} strokeWidth={1} className="md:hidden" />
             <span className="text-sm tracking-[0.15em] font-normal">
-              {items.length}
+              { items.length }
             </span>
           </Link>
         </div>
@@ -97,7 +107,7 @@ const Navbar = () => {
       {/* Menu Overlay */}
       {menuOpen && (
         <div
-          className="fixed inset-0 z-40 bg-ivory "
+          className="fixed inset-0 z-40 bg-ivory"
           style={{
             opacity: 1,
             animation:
@@ -111,53 +121,92 @@ const Navbar = () => {
             }
           `}</style>
 
-          {/* Header */}
-
           {/* Menu Content - Desktop Grid Layout */}
-          <div className="hidden md:flex flex-col px-12  pt-20 pb-12">
+          <div className="hidden md:flex flex-col px-12 pt-20 pb-12">
             {/* Woman */}
-            <div className="border-b border-charcoal/25 pl-24 ">
-              <TextDesign link="/woman" text="Woman" />
+            <div className="border-b border-charcoal/25 pl-24">
+              <TextDesign
+                link="/catalog?category=woman"
+                text="Woman"
+                onClick={() => closeMenu("/catalog?category=woman")}
+              />
             </div>
 
             {/* Man & Kids (shared row) */}
-            <div className="flex justify-between  gap-8 border-b border-charcoal/25">
+            <div className="flex justify-between gap-8 border-b border-charcoal/25">
               <div className="flex-1"></div>
-              <TextDesign link="/man" text="Man" />
-
-              <TextDesign link="/kids" text="Kids" />
+              <TextDesign
+                link="/catalog?category=man"
+                text="Man"
+                onClick={() => closeMenu("/catalog?category=man")}
+              />
+              <TextDesign
+                link="/catalog?category=kids"
+                text="Kids"
+                onClick={() => closeMenu("/catalog?category=kids")}
+              />
             </div>
-            <div className="flex  gap-8 pl-8 border-b border-charcoal/25">
+
+            <div className="flex gap-8 pl-8 border-b border-charcoal/25">
               {/* Stories */}
-              <TextDesign link="/story" text="story" />
+              <TextDesign
+                link="/story"
+                text="story"
+                onClick={() => closeMenu("/story")}
+              />
 
               {/* Contact */}
-              <TextDesign link="/contact" text="Contact" />
+              <TextDesign
+                link="/contact"
+                text="Contact"
+                onClick={() => closeMenu("/contact")}
+              />
             </div>
           </div>
 
           {/* Mobile Menu - Vertical Stack */}
-          <nav className="flex flex-col justify-center gap-18 h-[80vh]  md:hidden px-6 pt-28">
-            <TextDesign link="/" text="Woman" isActive={true} />
-
-            <TextDesign link="/man" text="Man" />
-
-            <TextDesign link="/kids" text="Kids" />
-
-            <TextDesign link="/contact" text="Contact" />
-
-            <TextDesign link="/story" text="Story" />
+          <nav className="flex flex-col justify-center gap-18 h-[80vh] md:hidden px-6 pt-28">
+            <TextDesign
+              link="/catalog?category=woman"
+              text="Woman"
+              isActive={true}
+              onClick={() => closeMenu("/catalog?category=woman")}
+            />
+            <TextDesign
+              link="/catalog?category=man"
+              text="Man"
+              onClick={() => closeMenu("/catalog?category=man")}
+            />
+            <TextDesign
+              link="/catalog?category=kids"
+              text="Kids"
+              onClick={() => closeMenu("/catalog?category=kids")}
+            />
+            <TextDesign
+              link="/contact"
+              text="Contact"
+              onClick={() => closeMenu("/contact")}
+            />
+            <TextDesign
+              link="/story"
+              text="Story"
+              onClick={() => closeMenu("/story")}
+            />
           </nav>
+
           {/* Footer Logo */}
-          <Link href="/" className="absolute bottom-8 left-6 md:left-12">
-            <div className=" font-serif font-medium uppercase tracking-[0.08em] text-[clamp(2.5rem, 10vw, 3.5rem)] text-2xl ">
+          <div
+            // href="/"
+            className="absolute bottom-8 left-6 md:left-12"
+            onClick={() => closeMenu("/")}
+          >
+            <div className="font-serif font-medium uppercase tracking-[0.08em] text-[clamp(2.5rem, 10vw, 3.5rem)] text-2xl">
               KAL
             </div>
             <div className="w-32 h-px bg-charcoal mt-3"></div>
-          </Link>
+          </div>
         </div>
       )}
-
     </>
   );
 };

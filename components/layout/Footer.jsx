@@ -28,7 +28,8 @@ const Footer = () => {
 
       <div className="relative z-10 flex flex-col w-full justify-center items-center mx-auto px-6 md:px-12">
         {/* Logo */}
-        <motion.div
+        <motion.a
+          href="/"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
@@ -40,7 +41,7 @@ const Footer = () => {
             alt="Logo"
             className="w-24 h-22 md:w-30 md:h-26"
           />
-        </motion.div>
+        </motion.a>
 
         {/* Social Links - Desktop Horizontal Layout */}
         <motion.div

@@ -4,9 +4,14 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Plus, Minus, X } from "lucide-react";
 import ProductCard from "@/components/ProductCard";
 import products from "@/data/products";
+import { useSearchParams } from "next/navigation";
 
 const CatalogSection = () => {
-  const [activeCategory, setActiveCategory] = useState("WOMAN");
+  const searchParams = useSearchParams();
+  const selectedCategory = searchParams.get("category");
+  const [activeCategory, setActiveCategory] = useState(
+    selectedCategory?.toUpperCase() || "WOMAN"
+  );
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [filters, setFilters] = useState({
     size: false,
@@ -56,8 +61,6 @@ const CatalogSection = () => {
   };
 
   const categories = ["WOMAN", "MAN", "KIDS", "SALE"];
-
-
 
   const toggleFilter = (filterName) => {
     setFilters((prev) => ({
