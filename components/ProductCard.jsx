@@ -19,7 +19,7 @@ const ProductCard = ({ product, index }) => {
           src={product.image}
           alt={product.name}
           className="w-full h-full object-cover"
-          whileHover={{ scale: 1.03 }}
+          whileHover={{ scale: 1.02 }}
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
         />
       </div>

@@ -1,4 +1,4 @@
-import ProductCard from "../KALProductCard";
+import ProductCard from "../ProductCard";
 
 export default function FeatuerProducts() {
   const products = [
