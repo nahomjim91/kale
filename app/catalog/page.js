@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { Suspense, useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Plus, Minus, X } from "lucide-react";
 import ProductCard from "@/components/ProductCard";
@@ -9,8 +9,9 @@ import { useSearchParams } from "next/navigation";
 const CatalogSection = () => {
   const searchParams = useSearchParams();
   const selectedCategory = searchParams.get("category");
+  const currentCategory = selectedCategory?.toUpperCase() || "WOMAN";
   const [activeCategory, setActiveCategory] = useState(
-    selectedCategory?.toUpperCase() || "WOMAN"
+   currentCategory
   );
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [filters, setFilters] = useState({
@@ -70,6 +71,7 @@ const CatalogSection = () => {
   };
 
   return (
+
     <div className="bg-ivory min-h-screen py-6 md:py-12 mt-0">
       <div className=" px-8 md:px-12">
         {/* Category Tabs - Desktop */}
@@ -343,6 +345,7 @@ const CatalogSection = () => {
         </div>
       </div>
     </div>
+    
   );
 };
 
