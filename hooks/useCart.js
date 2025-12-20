@@ -1,82 +1,103 @@
-'use client';
+"use client";
 // useCart.js
-import { createContext, useContext, useState } from 'react';
+import { create } from "zustand";
 
-const CartContext = createContext();
-
-export const useCart = () => {
-  const context = useContext(CartContext);
-  if (!context) {
-    throw new Error('useCart must be used within CartProvider');
+// Helper to safely access localStorage
+const getStoredCart = () => {
+  if (typeof window === "undefined") return [];
+  try {
+    const stored = JSON.parse(localStorage.getItem("kal-cart-storage"));
+    return Array.isArray(stored) ? stored : [];
+  } catch {
+    return [];
   }
-  return context;
 };
 
-export const CartProvider = ({ children }) => {
-  const [items, setItems] = useState([
-    {
-      id: 1,
-      name: 'WAISTCOAT WITH CONTRAST PIPING',
-      ref: '3123/009',
-      price: 24,
-      color: 'NAVY BLUE',
-      size: 'M',
+const saveToStorage = (items) => {
+  if (typeof window === "undefined") return;
+  try {
+    localStorage.setItem("kal-cart-storage", JSON.stringify(items));
+  } catch (error) {
+    console.error("Failed to save cart:", error);
+  }
+};
+
+export const useCart = create((set, get) => ({
+  // State
+  items: [],
+  isInitialized: false,
+
+  // Initialize cart from localStorage
+  initialize: () => {
+    const stored = getStoredCart();
+    set({ items: stored, isInitialized: true });
+  },
+
+  // Add item to cart
+  addToCart: (product, selectedSize = "M", selectedColor = null) => {
+    const cartItem = {
+      id: `${product.id}-${selectedSize}-${
+        selectedColor || product.summary.color
+      }`,
+      productId: product.id,
+      name: product.name,
+      slug: product.slug,
+      price: parseFloat(product.price.replace("$", "")),
+      color: selectedColor || product.summary.color,
+      size: selectedSize,
       quantity: 1,
-      image: 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=400&q=80'
-    },
-    {
-      id: 2,
-      name: 'PRINTED FLOWING TROUSERS',
-      ref: '9470/221',
-      price: 20,
-      color: 'PURPLE',
-      size: 'M',
-      quantity: 1,
-      image: 'https://images.unsplash.com/photo-1624206112918-0ed17f2f6e25?w=400&q=80'
-    },
-    {
-      id: 3,
-      name: 'TRACK SOLE ANKLE BOOTS',
-      ref: '7712/312',
-      price: 32,
-      color: 'BLACK',
-      size: '38',
-      quantity: 1,
-      image: 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400&q=80'
-    },
-    {
-      id: 4,
-      name: 'WHITE SHIRT WITH FEATHERS',
-      ref: '0323/287',
-      price: 16,
-      originalPrice: 20,
-      color: 'BLACK',
-      size: 'S',
-      quantity: 1,
-      image: 'https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=400&q=80'
+      image: product.images[0],
+    };
+
+    const items = get().items;
+    const existingItemIndex = items.findIndex(
+      (item) => item.id === cartItem.id
+    );
+
+    let newItems;
+    if (existingItemIndex > -1) {
+      newItems = [...items];
+      newItems[existingItemIndex].quantity += 1;
+    } else {
+      newItems = [...items, cartItem];
     }
-  ]);
 
-  const updateQuantity = (id, newQuantity) => {
+    saveToStorage(newItems);
+    set({ items: newItems });
+  },
+
+  // Update quantity
+  updateQuantity: (id, newQuantity) => {
     if (newQuantity < 1) return;
-    setItems(items.map(item => 
+    const newItems = get().items.map((item) =>
       item.id === id ? { ...item, quantity: newQuantity } : item
-    ));
-  };
+    );
+    saveToStorage(newItems);
+    set({ items: newItems });
+  },
 
-  const removeItem = (id) => {
-    setItems(items.filter(item => item.id !== id));
-  };
+  // Remove item
+  removeItem: (id) => {
+    const newItems = get().items.filter((item) => item.id !== id);
+    saveToStorage(newItems);
+    set({ items: newItems });
+  },
 
-  const clearCart = () => {
-    setItems([]);
-  };
+  // Clear cart
+  clearCart: () => {
+    saveToStorage([]);
+    set({ items: [] });
+  },
 
-  const total = items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+  // Computed values
+  get total() {
+    return get().items.reduce(
+      (sum, item) => sum + item.price * item.quantity,
+      0
+    );
+  },
 
-  return (
-    <CartContext.Provider value={{ items, updateQuantity, removeItem, clearCart, total }}>
-      {children}
-    </CartContext.Provider>
-  );
-};
+  get itemCount() {
+    return get().items.reduce((count, item) => count + item.quantity, 0);
+  },
+}));

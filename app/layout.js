@@ -1,7 +1,7 @@
 import Navbar from "@/components/layout/NabBar";
 import "./globals.css";
 import Footer from "@/components/layout/Footer";
-import { CartProvider } from "@/hooks/useCart";
+import ClientCartProvider from "@/components/providers/ClientCartProvider";
 
 export const metadata = {
   title: "Create Next App",
@@ -12,11 +12,11 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className={"relative"}>
-        <CartProvider>
+        <ClientCartProvider>
           <Navbar />
           {children}
           <Footer />
-        </CartProvider>
+        </ClientCartProvider>
       </body>
     </html>
   );

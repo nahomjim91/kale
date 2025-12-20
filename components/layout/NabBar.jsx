@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import { ShoppingBag, X } from "lucide-react";
 import Link from "next/link";
+import { useCart } from "@/hooks/useCart";
 
 const TextDesign = ({ link, text, isActive = false }) => {
   return (
@@ -31,8 +32,10 @@ const TextDesign = ({ link, text, isActive = false }) => {
 };
 
 const Navbar = () => {
-  const [cartCount] = useState(3);
+  // const [cartCount] = useState(3);
   const [menuOpen, setMenuOpen] = useState(false);
+
+  const { items } = useCart();
 
   return (
     <>
@@ -75,16 +78,16 @@ const Navbar = () => {
           </div>
 
           {/* Right: Cart */}
-          <button className="flex items-center gap-3  hover:text-gold transition-colors duration-200">
+          <Link href="/cart" className="flex items-center gap-3  hover:text-gold transition-colors duration-200">
             <div className="w-12 h-px bg-current hidden md:block"></div>
             <span className="hidden md:block text-sm tracking-[0.25em] uppercase font-normal">
               Cart
             </span>
             <ShoppingBag size={24} strokeWidth={1} className="md:hidden" />
             <span className="text-sm tracking-[0.15em] font-normal">
-              {cartCount}
+              {items.length}
             </span>
-          </button>
+          </Link>
         </div>
 
         {/* Subtle bottom border */}

@@ -7,14 +7,19 @@ import { CartItemMobile, CartItemDesktop } from "@/components/CartItem";
 
 export default function CartPage() {
   const { items, total, clearCart } = useCart();
-  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
 
   useEffect(() => {
     const handleResize = () => setIsMobile(window.innerWidth < 768);
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
-
+if (items.length === 0) {
+  return (
+    <div className="min-h-screen bg-ivory px-6 py-16 md:px-32 md:py-12 text-center">
+      <h1 className="text-[2rem] md:text-[2.5rem]">YOUR CART IS EMPTY</h1>
+    </div>
+  );
+}
   return (
     <div className="min-h-screen bg-ivory px-6 py-16 md:px-32 md:py-12 ">
       <h1 className="text-[2rem] md:text-[2.5rem] text-center my-12 md:mb-16">

@@ -2,6 +2,7 @@
 // CartItem.js
 import { motion } from 'framer-motion';
 import { useCart } from '@/hooks/useCart';
+import Link from 'next/link';
 
 const fadeIn = {
   initial: { opacity: 0, y: 8 },
@@ -25,13 +26,13 @@ export const CartItemMobile = ({ item }) => {
         ×
       </button>
       
-      <div className="flex-shrink-0 w-[140px] h-[200px] bg-gray-100">
+      <Link href={`/catalog/${item.slug}`} className="flex-shrink-0 w-[140px] h-[200px] bg-gray-100">
         <img 
           src={item.image} 
           alt={item.name} 
           className="w-full h-full object-cover"
         />
-      </div>
+      </Link>
 
       <div className="flex-1 flex flex-col gap-2">
         <h3 className="text-xs font-medium tracking-[0.08em] uppercase  leading-snug">
@@ -91,13 +92,13 @@ export const CartItemDesktop = ({ item }) => {
       className="grid grid-cols-[1fr_1fr_1fr_0.8fr_1fr_0.8fr_0.5fr] gap-12 items-center py-8 border-b border-charcoal/10"
     >
       <div className="flex items-center gap-16">
-        <div className="w-28 h-30 bg-gray-100">
+        <Link href={`/catalog/${item.slug}`} className="w-28 h-30 bg-gray-100">
           <img 
             src={item.image} 
             alt={item.name} 
             className="w-full h-full object-cover"
           />
-        </div>
+        </Link>
       </div>
         <div className="flex flex-col gap-1">
           <h3 className="text-xs font-medium tracking-wider uppercase  leading-relaxed">

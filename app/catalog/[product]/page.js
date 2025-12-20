@@ -4,12 +4,21 @@ import { motion } from "framer-motion";
 import ProductCard from "@/components/ProductCard";
 import products from "@/data/products";
 import { useParams } from "next/navigation";
+import { useCart } from "@/hooks/useCart";
 
 const ProductDetailPage = () => {
   const [selectedSize, setSelectedSize] = useState("S");
   const [mainImage, setMainImage] = useState(0);
   const params = useParams();
   const slug = params["product"];
+  const { addToCart } = useCart();
+  const [justAdded, setJustAdded] = useState(false);
+
+  const handleAddToCart = () => {
+    addToCart(product, selectedSize);
+    setJustAdded(true);
+    setTimeout(() => setJustAdded(false), 2000);
+  };
 
   const product = products.find((product) => product.slug === slug);
 
@@ -167,12 +176,14 @@ const ProductDetailPage = () => {
               </div>
 
               {/* Add to Cart Button */}
-              <button
+              <motion.button
+                onClick={handleAddToCart}
+                whileTap={{ scale: 0.97 }}
+                transition={{ duration: 0.15 }}
                 className="w-full py-4 bg-charcoal text-ivory text-sm tracking-[0.2em] uppercase hover:bg-gold transition-colors duration-200"
-                style={{ fontFamily: "var(--font-sans)" }}
               >
-                ADD TO CART
-              </button>
+                {justAdded ? "✓ ADDED" : "ADD TO CART"}
+              </motion.button>
             </motion.div>
           </div>
         </div>
