@@ -1,7 +1,9 @@
 import { motion } from "framer-motion";
+import Link from "next/link";
 
 const ProductCard = ({ product, index }) => {
   return (
+    <Link href={`/catalog/${product.slug}`}>
     <motion.div
       initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -16,7 +18,7 @@ const ProductCard = ({ product, index }) => {
       {/* Product Image */}
       <div className="relative w-full aspect-120/200 md:aspect-450/600 overflow-hidden mb-3 md:mb-4">
         <motion.img
-          src={product.image}
+          src={product.images[0]}
           alt={product.name}
           className="w-full h-full object-cover"
           whileHover={{ scale: 1.02 }}
@@ -42,6 +44,7 @@ const ProductCard = ({ product, index }) => {
         </div>
       </div>
     </motion.div>
+    </Link>
   );
 };
 

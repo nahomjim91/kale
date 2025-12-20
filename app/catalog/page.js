@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Plus, Minus, X } from "lucide-react";
 import ProductCard from "@/components/ProductCard";
+import products from "@/data/products";
 
 const CatalogSection = () => {
   const [activeCategory, setActiveCategory] = useState("WOMAN");
@@ -56,80 +57,7 @@ const CatalogSection = () => {
 
   const categories = ["WOMAN", "MAN", "KIDS", "SALE"];
 
-  const products = [
-    {
-      id: 1,
-      name: "WAISTCOAT WITH CONTRAST PIPING",
-      price: "$24",
-      image:
-        "/images/products/10.png",
-    },
-    {
-      id: 2,
-      name: "ANIMAL PRINT OVERSIZED JACKET",
-      price: "$24",
-      image:
-        "/images/products/11.png",
-    },
-    {
-      id: 3,
-      name: "FAUX SUEDE ANIMAL PRINT JACKET",
-      price: "$26",
-      originalPrice: "$12",
-      image:
-        "/images/products/12.png",
-        
-    },
-    {
-      id: 4,
-      name: "KNITTED SWEATER WITH KNOT",
-      price: "$14",
-      originalPrice: "$20",
-      image:
-        "/images/products/4.png",
-        
-    },
-    {
-      id: 5,
-      name: "JEANS ZW PREMIUM NEW CHINO",
-      price: "$20",
-      image:
-        "/images/products/5.png",
-        
-    },
-    {
-      id: 6,
-      name: "OVERSHIRT WITH POCKETS",
-      price: "$32",
-      image:
-        "/images/products/6.png",
-        
-    },
-    {
-      id: 7,
-      name: "FROCK COAT WITH ZIPS",
-      price: "$42",
-      image:
-        "/images/products/7.png",
-        
-    },
-    {
-      id: 8,
-      name: "TEXTURED SWEATER WITH THREAD",
-      price: "$16",
-      image:
-        "/images/products/8.png",
-        
-    },
-    {
-      id: 9,
-      name: "LACE-TRIMMED SATIN JUMPSUIT",
-      price: "$16",
-      image:
-        "/images/products/9.png",
-        
-    },
-  ];
+
 
   const toggleFilter = (filterName) => {
     setFilters((prev) => ({
@@ -337,7 +265,7 @@ const CatalogSection = () => {
                               duration: 0.3,
                               ease: [0.22, 1, 0.36, 1],
                             }}
-                          className="mt-4 space-y-2 grid grid-cols-2"
+                            className="mt-4 space-y-2 grid grid-cols-2"
                           >
                             {filterOptions[filterName].map((option) => (
                               <label
@@ -346,7 +274,7 @@ const CatalogSection = () => {
                               >
                                 <input
                                   type="checkbox"
-                                className="w-3 h-3 cursor-pointer accent-charcoal text-ivory"
+                                  className="w-3 h-3 cursor-pointer accent-charcoal text-ivory"
                                   checked={selectedFilters[filterName].includes(
                                     option
                                   )}
